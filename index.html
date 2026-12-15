@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TEST_SCOPE | Impact Analyzer</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">T</div>
+    <div>
+      <strong>TEST_SCOPE</strong>
+      <small>PROJECT IMPACT ANALYZER</small>
+    </div>
+  </div>
+
+  <div class="status" id="connection"><span class="dot"></span><span id="connectionText">Loading…</span></div>
+
+  <div class="header-actions">
+    <button data-action="rescan" id="rescanBtn">Rescan</button>
+    <button data-action="reset">Reset</button>
+    <button class="primary" data-action="baseline">Set baseline</button>
+  </div>
+</header>
+
+<div class="layout">
+
+  <main class="workspace">
+
+    <div class="page-title">
+      <div>
+        <h1>Project structure</h1>
+        <p id="subtitle">Dependencies and the impact of changes</p>
+      </div>
+
+      <div class="title-actions">
+        <button data-action="add-node">+ Add node</button>
+        <button data-action="load-demo">Demo</button>
+      </div>
+    </div>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="graph-panel">
+
+      <div class="graph-toolbar">
+        <div class="tabs">
+          <button id="graphTab" class="active" data-action="view" data-view="graph">Graph</button>
+          <button id="treeTab" data-action="view" data-view="tree">Folders</button>
+        </div>
+
+        <input id="search" type="search" placeholder="Search nodes…" autocomplete="off">
+      </div>
+
+      <div class="graph-area">
+        <div id="graphView" class="graph-content"></div>
+        <div id="treeView" class="tree hidden"></div>
+      </div>
+
+      <div class="legend">
+        <div class="legend-item"><span class="legend-dot" style="background:var(--blue)"></span>Changed</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--red)"></span>Directly affected</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--orange)"></span>Indirectly affected</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--green)"></span>Unaffected</div>
+        <div class="legend-item"><span class="legend-dot" style="background:var(--purple)"></span>Related to selection</div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <aside class="sidebar">
+
+    <h3 class="section-title">Node details</h3>
+    <div id="details"></div>
+
+    <div class="divider"></div>
+
+    <h3 class="section-title">Missing tests</h3>
+    <div id="testWarnings"></div>
+
+    <div class="divider"></div>
+
+    <h3 class="section-title">Analysis</h3>
+    <div class="info-row">
+      <span>Baseline</span>
+      <span id="baselineStatus" class="orange">Not set</span>
+    </div>
+    <div class="info-row">
+      <span>Source</span>
+      <span id="sourceStatus">Demo</span>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 class="section-title">Tools</h3>
+    <button class="full" data-action="export">Export JSON</button>
+
+  </aside>
+
+</div>
+
+<!-- Classic scripts (not ES modules) so the page also works when opened from disk. Order matters. -->
+<script src="js/store.js"></script>
+<script src="js/analysis.js"></script>
+<script src="js/render.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
